@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: "Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           submodules: recursive
           persist-credentials: false
@@ -21,7 +21,7 @@ jobs:
         run: git config --global --add safe.directory /__w/bdk-python/bdk-python
       
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -43,7 +43,7 @@ jobs:
         run: python3 -m sphinx -b html -W --keep-going docs/source docs/_build/html
 
       - name: "Upload API Docs"
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: artifact-bdkpython-api-docs
           path: /home/runner/work/bdk-python/bdk-python/docs/_build/html
